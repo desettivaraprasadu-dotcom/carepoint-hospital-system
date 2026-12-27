@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}CarePoint | Book a visit{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><span class="eyebrow">HEALTHCARE, MADE SIMPLER</span><h1>Good care starts<br>with the right appointment.</h1>
+  <p>Find a doctor, choose a convenient available slot and keep your appointments organised.</p>
+  <div class="actions"><a class="btn primary" href="{{ url_for('doctors') if current_user.is_authenticated and current_user.role == 'patient' else url_for('register') }}">Book an appointment</a><a class="btn light" href="{{ url_for('login') }}">Sign in</a></div></div>
+  <div class="hero-art"><div class="cross">+</div><div class="hero-note"><strong>Care that fits your day</strong><span>Simple · Clear · Convenient</span></div></div>
+</section>
+<section class="section-head"><div><span class="eyebrow">OUR SPECIALISTS</span><h2>Meet our doctors</h2></div><a href="{{ url_for('doctors') }}">View all →</a></section>
+<div class="doctor-grid">
+{% for doctor in doctors[:3] %}
+  <article class="doctor-card"><div class="avatar">{{ doctor.name[:1]|upper }}</div><h3>Dr. {{ doctor.name }}</h3><p>{{ doctor.specialization or 'General Practice' }}</p></article>
+{% else %}
+  <div class="empty">Doctor profiles will appear here after the administrator adds them.</div>
+{% endfor %}
+</div>
+{% endblock %}

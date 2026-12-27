@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Book appointment | CarePoint{% endblock %}
+{% block content %}<div class="page-heading"><span class="eyebrow">APPOINTMENT BOOKING</span><h1>Dr. {{ doctor.name }}</h1><p class="muted">{{ doctor.specialization }}</p></div>
+<form method="post" class="panel booking-form">
+<h2>Choose an available slot</h2>
+{% if slots %}<div class="slot-list">{% for slot in slots %}<label class="slot"><input type="radio" name="slot_id" value="{{ slot.id }}" required><span><strong>{{ slot.slot_date.strftime('%d %b %Y') }}</strong><small>{{ slot.start_time|time12 }} – {{ slot.end_time|time12 }}</small></span></label>{% endfor %}</div>
+<label>Reason for visit <span class="muted">(optional)</span><textarea name="reason" rows="3" maxlength="500" placeholder="Briefly describe the reason for your visit"></textarea></label>
+<button class="btn primary">Confirm appointment</button>
+{% else %}<div class="empty">There are no available future slots for this doctor right now.</div>{% endif %}
+</form>{% endblock %}

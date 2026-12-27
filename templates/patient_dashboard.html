@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Patient dashboard | CarePoint{% endblock %}
+{% block content %}<div class="page-heading"><span class="eyebrow">PATIENT SPACE</span><h1>Hello, {{ current_user.name }}</h1><p class="muted">Your appointments in one place.</p></div>
+<div class="stats"><div class="stat"><strong>{{ upcoming|length }}</strong><span>Upcoming bookings</span></div><div class="stat"><strong>{{ history|length }}</strong><span>Total appointments</span></div></div>
+<div class="section-head"><h2>Upcoming appointments</h2><a class="btn primary" href="{{ url_for('doctors') }}">+ Book doctor</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>Doctor</th><th>Specialization</th><th>Date & time</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in upcoming %}<tr><td>Dr. {{ a.doctor.name }}</td><td>{{ a.doctor.specialization }}</td><td>{{ a.slot.slot_date.strftime('%d %b %Y') }}<small>{{ a.slot.start_time|time12 }}</small></td><td><span class="status {{ a.status|lower }}">{{ a.status }}</span></td><td><form method="post" action="{{ url_for('cancel_appointment', appointment_id=a.id) }}" onsubmit="return confirm('Cancel this appointment?')"><button class="text-button">Cancel</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="empty-cell">No upcoming appointments yet.</td></tr>{% endfor %}</tbody></table></div>
+<h2 class="subheading">Appointment history</h2><div class="panel table-wrap"><table><thead><tr><th>Doctor</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+{% for a in history %}<tr><td>Dr. {{ a.doctor.name }}</td><td>{{ a.slot.slot_date.strftime('%d %b %Y') }}</td><td>{{ a.reason or '—' }}</td><td><span class="status {{ a.status|lower }}">{{ a.status }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty-cell">No appointment history.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

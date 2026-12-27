@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Create account | CarePoint{% endblock %}
+{% block content %}<div class="auth-wrap"><form class="panel auth" method="post"><span class="eyebrow">PATIENT REGISTRATION</span><h1>Create your account</h1><p class="muted">A few details to get started.</p>
+<label>Full name<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>Email address<input type="email" name="email" required autocomplete="email"></label>
+<label>Phone number <span class="muted">(optional)</span><input name="phone" maxlength="25" autocomplete="tel"></label>
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password"><small>Use at least 8 characters.</small></label>
+<button class="btn primary full">Create account</button><p class="muted center">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</form></div>{% endblock %}
