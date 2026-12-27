@@ -328,5 +328,9 @@ def create_admin(name, email, password):
     db.session.commit()
     click.echo("Admin account created.")
 
+# Create database tables automatically
+with app.app_context():
+    db.create_all()
+
 if __name__ == "__main__":
     app.run(debug=os.getenv("FLASK_DEBUG", "0") == "1")
